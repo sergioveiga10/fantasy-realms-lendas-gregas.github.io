@@ -1,6 +1,6 @@
 # Fantasy Realms: Lendas Gregas, app de pontuação
 
-Calculadora de pontos em português para o jogo de cartas *Fantasy Realms: Greek Legends*. Toque nas cartas da mão e do Além e veja bônus, penalidades, efeitos de fim de jogo e o total na hora.
+Calculadora de pontos em português para o jogo de cartas *Fantasy Realms: Greek Legends*. Toque nas cartas da mão e do Além Vida e veja bônus, penalidades, efeitos de fim de jogo e o total na hora.
 
 Feito por Sergio Veiga.
 
