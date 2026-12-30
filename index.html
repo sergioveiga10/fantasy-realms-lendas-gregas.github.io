@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Pontuação Lendas Gregas</title>
+<meta name="claude:search" content="Calculadora de pontos em português para o jogo de cartas Fantasy Realms: Greek Legends. Toque nas cartas da mão e do Além e veja bônus, penalidades, efeitos de fim de jogo e total na hora. Cabeçalho petróleo com placar dourado, famílias de cartas em sanfona à esquerda e a mão à direita, sobre pergaminho. Também chamada de app de pontuação, scorer ou score calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%;margin:0}
+body{color-scheme:light;color:#102c36;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#011f25 radial-gradient(ellipse at 50% 30%,#0c849c 0,#0c5460 45%,#011f25 100%) fixed}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid #e4b424;outline-offset:-2px}
+ul,ol,p,h1,h2{margin:0;padding:0;list-style:none}
+.gods{--s:#007d89}.heroes{--s:#603078}.items{--s:#1c1c1c}.locations{--s:#1f7836}.monsters{--s:#780c18}.quests{--s:#7a6f22}
+#container{display:flex;flex-direction:column;min-height:100vh;max-width:60rem;margin:auto;background:linear-gradient(90deg,#d8cab4 10rem,#f3ebdb 10rem)}
+header{position:sticky;top:0;z-index:2;height:4rem;padding:.5rem;background:#02363e;border-bottom:3px solid #e4b424;display:flex;align-items:center;justify-content:space-between}
+h1{font:400 1.45rem/1.02 "Caesar Dressing",Georgia,serif;color:#f0c437}h1 span{display:block;padding-left:.9rem}
+#info{display:flex;align-items:center;font-size:2.4rem;line-height:1;font-weight:700;color:#6fa9b3;white-space:nowrap}
+#points{color:#f0c437;margin:0 .6rem 0 .6rem;font-variant-numeric:tabular-nums}
+.btn{border-radius:.25rem;color:#fff;background:#0c6c84;font-size:1rem;font-weight:400;line-height:1.5;padding:.375rem .75rem;min-height:40px}
+.sm{font-size:.875rem;padding:.25rem .5rem;min-height:36px;background:#0c6078}
+main{display:flex;flex:1}
+#left{width:10rem;flex:none}#right{flex:1;padding:.4rem}
+.fam{display:block;width:100%;min-height:40px;padding:.4rem;font-weight:700;background:#d8cab4;border:1px solid #0000002b;border-right:6px solid var(--s);border-radius:.25rem}
+#left li button{display:block;width:100%;min-height:36px;padding:.4rem 0 .4rem .4rem;background:var(--s);color:#fff;font-size:.9rem;font-weight:700;line-height:1.35;border-bottom:1px solid #00000030}
+#left li button:hover{filter:brightness(1.12)}#left .off{opacity:.45}#left .in::after{content:" ✓"}
+.badge{display:inline-block;min-width:1.35rem;text-align:center;font-size:.75rem;line-height:1;padding:.25em .4em;border-radius:.25rem;background:#ffffff30;border:1px solid #ffffff70;color:#fff;font-weight:700}
+.card{display:block;width:100%;padding:0;margin-bottom:.4rem;border-radius:.25rem;overflow:hidden;border:1px solid #00000020;background:#fffdf8;color:#5c5c5c;font-size:.82rem}
+.card>span{display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem;padding:.3rem .4rem}
+.card .t{background:var(--s);color:#fff;font-size:.9rem;font-weight:700;padding:.45rem .4rem;align-items:center}
+.card b.s{color:var(--s)}.card b.g{color:#333}
+.plus{color:#0a7a0a;font-weight:700;flex:none}.minus{color:#d80000;font-weight:700;flex:none}
+.cut{text-decoration:line-through;opacity:.6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:2.5rem;margin:.3rem 0;font-weight:700}
+.row .btn{flex:none}
+.on{background:#02363e;color:#fff;border-radius:.25rem;padding:.3rem .4rem}
+#set{font-size:.875rem;padding:.2rem}#set label{display:flex;align-items:center;gap:.6rem;min-height:40px;cursor:pointer}
+#en{appearance:none;width:1.75rem;height:1rem;border-radius:1rem;background:#fff;border:1px solid #7d868f;margin:0;position:relative;flex:none;cursor:pointer}
+#en::before{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#7d868f}
+#en:checked{background:#0c6c84;border-color:#0c6c84}#en:checked::before{left:14px;background:#fff}
+.steps li{font-size:.85rem;padding:.35rem .4rem;border-top:1px solid #00000022}
+details{margin-top:.8rem;font-size:.85rem}summary{min-height:40px;display:flex;align-items:center;font-weight:700;cursor:pointer}details li{margin-bottom:.4rem}
+footer{margin-left:10rem;padding:.6rem;font-size:13px;text-align:center;color:#33484f}footer b{display:block;font-weight:600;margin-bottom:.2rem}
+#toast{position:fixed;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;background:#02363e;color:#fff;border:1px solid #e4b424;padding:.4rem .8rem;min-height:48px;border-radius:.25rem;width:max-content;max-width:calc(100vw - 24px)}
+#toast[hidden]{display:none}
+@media(max-width:400px){#info{font-size:2rem}h1{font-size:1.25rem}#points{margin:0 .45rem}}
+</style></head><body>
+<div id="container"><header><h1>Lendas<span>Gregas</span></h1>
+<div id="info"><span id="count">0/7</span><span id="points">000</span><button id="clear" class="btn" title="Reiniciar" aria-label="Limpar as cartas">↻</button></div></header>
+<main><div id="left"></div><div id="right"></div></main>
+<footer><b>Feito por Sergio Veiga</b>App de fã, não oficial. Fantasy Realms é marca da WizKids/NECA. Textos em português são tradução livre.</footer></div>
+<div id="toast" role="status" hidden></div>
+<script id="engine">
+// Cartas: [número, nome PT, nome EN, família, valor, símbolos, bônus, penalidade, pode ir ao Além]
+const TAG={divine:'Divino',aquatic:'Aquático',plant:'Planta',magic:'Mágico',artistic:'Artístico',clever:'Astuto',warrior:'Guerreiro',wise:'Sábio',monarch:'Monarca',nimble:'Ágil',strong:'Forte',friendly:'Amigável',hostile:'Hostil'};
+const SUIT={gods:'Deuses',heroes:'Heróis',items:'Itens',locations:'Locais',monsters:'Monstros',quests:'Missões'};
+const D='Pode ser descartada no Além.',ALL='Fim de jogo: todos os Heróis vão para o Além, a menos que ';
+const CARDS=[
+[1,'Apolo','Apollo','gods',5,'artistic','+5 por cada outro Artístico.'],
+[2,'Ares','Ares','gods',7,'warrior','+7 por cada outro Guerreiro.'],
+[3,'Ártemis','Artemis','gods',7,'','+7 por cada Monstro Hostil.'],
+[4,'Atena','Athena','gods',4,'clever wise artistic warrior','+4 por cada Herói vivo com um ou mais símbolos de Atena. Pode adicionar um dos símbolos dela a um Herói vivo.'],
+[5,'Deméter','Demeter','gods',5,'plant','+5 por cada outra Planta.'],
+[6,'Moiras','Fates','gods',3,'',D+' Se fizer isso, você pode descartar outra carta, nomear uma família ou símbolo e revelar cartas do baralho até achar uma.','',1],
+[7,'Hades','Hades','gods',3,'','+3 por cada outra carta no Além. '+D,'',1],
+[8,'Hécate','Hecate','gods',3,'magic','+9 por cada outro Mágico.'],
+[9,'Hefesto','Hephaestus','gods',5,'artistic','+10 por cada Item.'],
+[10,'Hera','Hera','gods',6,'','+12 por cada par de Heróis vivos.'],
+[11,'Hermes','Hermes','gods',5,'magic','+5 por cada Local, por cada Herói vivo Ágil e por cada Herói no Além.'],
+[12,'Musas','Muses','gods',3,'artistic','+8 por cada outro Artístico.'],
+[13,'Perséfone','Persephone','gods',3,'plant','+6 por cada par de uma outra carta no Além e uma outra Planta. '+D,'',1],
+[14,'Poseidon','Poseidon','gods',5,'aquatic','+5 por cada outro Aquático e por cada Monstro.'],
+[15,'Zeus','Zeus','gods',8,'wise','+4 por cada outro Deus e por cada Monarca.'],
+[0,'Dionísio','Dionysus','gods',4,'plant','Soma o valor de base de um Herói sem símbolos nem bônus.','Anula todos os bônus e símbolos de um Herói.'],
+[16,'Aquiles','Achilles','heroes',7,'warrior strong','+5 com Atena, Hera, Poseidon ou Rio Estige.'],
+[17,'Agamenon','Agamemnon','heroes',9,'monarch warrior'],
+[18,'Andrômeda','Andromeda','heroes',3,'','+17 com uma Missão e um Monstro Hostil.'],
+[19,'Aracne','Arachne','heroes',3,'artistic','+10 com mais Heróis (vivos e no Além) do que Deuses.'],
+[20,'Atalanta','Atalanta','heroes',12,'nimble'],
+[21,'Circe','Circe','heroes',14,'magic wise','','Anula todos os bônus e símbolos de todos os outros Heróis vivos, a menos que um seja Astuto.'],
+[22,'Heitor','Hector','heroes',6,'warrior strong','+6 com Ares, Apolo ou Ártemis.'],
+[23,'Helena','Helen','heroes',2,'','+10 por cada Guerreiro.'],
+[24,'Héracles','Herakles','heroes',12,'strong','+5 por cada Monstro Hostil.','Fim de jogo: se Héracles estiver vivo, mova um outro Herói da mão para o Além.'],
+[25,'Hipólita','Hippolyta','heroes',10,'monarch strong'],
+[26,'Homero','Homer','heroes',6,'artistic','+6 por cada Guerreiro e por cada Missão.'],
+[27,'Jasão','Jason','heroes',4,'nimble','+4 por cada Missão e por cada outro Herói vivo.'],
+[28,'Medeia','Medea','heroes',7,'magic clever'],
+[29,'Odisseu','Odysseus','heroes',4,'clever monarch warrior','+4 por cada Aquático.'],
+[30,'Orfeu','Orpheus','heroes',6,'artistic','Se Orfeu estiver vivo, soma o valor de base de uma carta no Além.'],
+[31,'Penélope','Penelope','heroes',5,'clever monarch artistic'],
+[32,'Perseu','Perseus','heroes',5,'nimble','+5 com um Deus, +5 com um Item.'],
+[33,'Teseu','Theseus','heroes',10,'strong nimble'],
+[34,'Tirésias','Tiresias','heroes',11,'wise'],
+[35,'Pomo da Discórdia','Apple of Discord','items',25,'plant','','−5 por cada Deus, Herói vivo e Monstro além do primeiro de cada tipo.'],
+[36,'Argo','Argo','items',0,'aquatic','Número de Aquáticos (Argo conta) × número de Heróis vivos × 5.'],
+[37,'Rédea Encantada','Charmed Bridle','items',11,'magic','Anula a penalidade de um Monstro.'],
+[38,'Cornucópia','Cornucopia','items',2,'plant',D+' Se fizer isso, compre 2 cartas e descarte 2.','',1],
+[39,'Maçãs de Ouro','Golden Apples','items',3,'plant','+14 com uma Missão.'],
+[40,'Velocino de Ouro','Golden Fleece','items',6,'divine','+12 com um Herói vivo e um Mágico.'],
+[41,'Elmo de Hades','Helm of Hades','items',13,'magic','Fim de jogo: mantém vivo um Herói que iria para o Além.'],
+[42,'Móli','Moly','items',4,'magic plant','Anula uma penalidade qualquer.'],
+[43,'Romã','Pomegranate','items',6,'plant',D,'Fim de jogo: mova um Deus da mão para o Além.',1],
+[44,'Cavalo de Troia','Trojan Horse','items',4,'warrior','+15 com um Astuto e dois ou mais Heróis vivos.'],
+[45,'Sandálias Aladas','Winged Sandals','items',10,'divine','+15 com um Herói vivo e dois ou mais Locais. Adiciona Ágil a um Herói vivo.'],
+[46,'Rio de Dafne','Daphne’s River','locations',12,'plant aquatic'],
+[47,'Jardim das Hespérides','Garden of the Hesperides','locations',17,'plant divine magic','','−12, a menos que tenha um Monstro Hostil.'],
+[48,'Campo de Lótus','Lotus Field','locations',23,'plant','','Anula todos os símbolos, bônus e penalidades dos seus Heróis vivos.'],
+[49,'Monte Olimpo','Mount Olympus','locations',6,'divine','+6 por cada Deus.'],
+[50,'Oráculo de Delfos','Oracle at Delphi','locations',7,'divine',D+' Se fizer isso, olhe as 5 cartas do topo e ponha quantas quiser no fundo do baralho.','',1],
+[51,'Palácio','Palace','locations',7,'','+7 com um Monarca e +7 por cada Artístico.'],
+[52,'Jardim de Perséfone','Persephone’s Garden','locations',4,'divine plant','+4 por cada Item Planta. '+D,'',1],
+[53,'Rio Lete','River Lethe','locations',6,'aquatic divine',D,'−20 se não estiver no Além. Na pontuação, ignore bônus e símbolos dos Heróis no Além.',1],
+[54,'Rio Estige','River Styx','locations',0,'aquatic divine magic','+5 com um Deus e um Herói vivo. '+D,'−20 se não estiver no Além.',1],
+[55,'Altar de Sacrifício','Sacrificial Altar','locations',0,'divine','+7 por cada Herói no Além. '+D+' Se fizer isso, você pode mandar um Herói da mão para o Além e comprar uma carta.','',1],
+[56,'Templo','Temple','locations',6,'divine','+6 com um Deus e +6 por cada Artístico.'],
+[57,'Labirinto','The Labyrinth','locations',3,'','+10 com um Monstro Hostil e +10 com um Herói vivo Astuto.'],
+[58,'Anteu','Antaeus','monsters',18,'hostile','',ALL+'um Herói vivo seja Forte.'],
+[59,'Javali da Calidônia','Calydonian Boar','monsters',24,'hostile','',ALL+'haja três ou mais Heróis vivos.'],
+[60,'Cérbero','Cerberus','monsters',5,'hostile','+5 por cada Herói no Além. '+D,'−5 se não estiver no Além.',1],
+[61,'Quíron','Chiron','monsters',6,'wise friendly','Adiciona um símbolo qualquer a um Herói vivo.'],
+[62,'Dríades','Dryads','monsters',14,'friendly plant wise'],
+[63,'Hidra de Lerna','Lernaean Hydra','monsters',17,'hostile','',ALL+'um Herói vivo tenha três símbolos diferentes.'],
+[64,'Medusa','Medusa','monsters',15,'hostile','',ALL+'um Herói vivo seja Astuto ou Ágil.'],
+[65,'Minotauro','Minotaur','monsters',15,'hostile','',ALL+'um Herói vivo seja Astuto ou Forte.'],
+[66,'Pégaso','Pegasus','monsters',20,'friendly','Adiciona Artístico e Ágil a um Herói vivo.','−10, a menos que tenha um Sábio.'],
+[67,'Cila e Caríbdis','Scylla and Charybdis','monsters',17,'hostile aquatic','',ALL+'um Herói vivo seja Ágil.'],
+[68,'Sereias','Sirens','monsters',16,'artistic aquatic hostile','',ALL+'um Herói vivo seja Astuto.'],
+[69,'Os 12 Trabalhos','12 Labors','quests',0,'','+12 por cada Forte e por cada Monstro Hostil. Requer um Herói vivo.'],
+[70,'Apoteose','Apotheosis','quests',0,'','+28 com um Herói (vivo ou no Além), um Deus, um Divino e um Mágico.'],
+[71,'Mistérios de Elêusis','Eleusinian Mysteries','quests',0,'','+27 com um Herói vivo, uma Planta, um Artístico e um Mágico.'],
+[72,'Missão Épica','Epic Quest','quests',0,'','+30 com um Herói vivo, um Deus, um Local, um Monstro e um Item.'],
+[73,'Vislumbre do Divino','Glimpse of the Divine','quests',0,'','+8 por cada Deus e por cada Divino. Requer um Herói vivo.'],
+[74,'Longa Jornada','Long Journey','quests',0,'','+11 por cada Local. Requer um Herói vivo.'],
+[75,'Saber Perdido','Lost Knowledge','quests',0,'','+7 por cada Artístico, Mágico e Sábio. Requer um Herói vivo.'],
+[76,'Jogos Olímpicos','Olympic Games','quests',0,'','+11 por cada Herói vivo que seja Forte e/ou Ágil.'],
+[77,'Reino Rebelde','Rebellious Kingdom','quests',0,'','+27 com um Herói vivo Monarca e um Sábio.'],
+[78,'Guerra de Troia','Trojan War','quests',0,'','+13 por cada Guerreiro. Requer um Herói vivo.'],
+[79,'Visita ao Submundo','Visit to the Underworld','quests',0,'','+6 por cada carta no Além. Requer um Herói vivo.'],
+].map(([n,name,en,suit,base,tags,bonus='',penalty='',after=0])=>({n,name,en,suit,base,tags:tags?tags.split(' '):[],bonus,penalty,after:!!after}));
+const BY=new Map(CARDS.map(c=>[c.n,c]));
+
+// Contagens sobre todas as cartas; "outro" no texto da carta = o.tag / o.suit (sem ela mesma).
+const BONUS={
+1:c=>5*c.o.tag('artistic'),2:c=>7*c.o.tag('warrior'),3:c=>7*c.hostile,
+4:c=>4*c.liveWith('clever','wise','artistic','warrior'),5:c=>5*c.o.tag('plant'),
+7:c=>3*c.o.after,8:c=>9*c.o.tag('magic'),9:c=>10*c.suit('items'),10:c=>12*Math.floor(c.live/2),
+11:c=>5*(c.suit('locations')+c.liveWith('nimble')+c.dead),12:c=>8*c.o.tag('artistic'),
+13:c=>6*Math.min(c.o.after,c.o.tag('plant')),14:c=>5*(c.o.tag('aquatic')+c.suit('monsters')),
+15:c=>4*(c.o.suit('gods')+c.tag('monarch')),
+0:c=>c.max(x=>x.suit==='heroes'&&!x.tags.length&&(!BONUS[x.n]||x.noBonus)),
+16:c=>c.has(4,10,14,54)?5:0,18:c=>c.suit('quests')&&c.hostile?17:0,19:c=>c.suit('heroes')>c.suit('gods')?10:0,
+22:c=>c.has(1,2,3)?6:0,23:c=>10*c.tag('warrior'),24:c=>5*c.hostile,26:c=>6*(c.tag('warrior')+c.suit('quests')),
+27:c=>4*(c.suit('quests')+c.o.live),29:c=>4*c.tag('aquatic'),30:c=>c.self.dead?0:c.max(x=>x.dead),
+32:c=>(c.suit('gods')?5:0)+(c.suit('items')?5:0),
+36:c=>5*c.tag('aquatic')*c.live,39:c=>c.suit('quests')?14:0,40:c=>c.live&&c.tag('magic')?12:0,
+44:c=>c.tag('clever')&&c.live>1?15:0,45:c=>c.live&&c.suit('locations')>1?15:0,
+49:c=>6*c.suit('gods'),51:c=>(c.tag('monarch')?7:0)+7*c.tag('artistic'),52:c=>4*c.count(x=>x.suit==='items'&&x.tags.includes('plant')),
+54:c=>c.suit('gods')&&c.live?5:0,55:c=>7*c.dead,56:c=>(c.suit('gods')?6:0)+6*c.tag('artistic'),
+57:c=>(c.hostile?10:0)+(c.liveWith('clever')?10:0),60:c=>5*c.dead,
+69:c=>c.live?12*(c.tag('strong')+c.hostile):0,70:c=>c.suit('heroes')&&c.suit('gods')&&c.tag('divine')&&c.tag('magic')?28:0,
+71:c=>c.live&&c.tag('plant')&&c.tag('artistic')&&c.tag('magic')?27:0,
+72:c=>c.live&&c.suit('gods')&&c.suit('locations')&&c.suit('monsters')&&c.suit('items')?30:0,
+73:c=>c.live?8*(c.suit('gods')+c.tag('divine')):0,74:c=>c.live?11*c.suit('locations'):0,
+75:c=>c.live?7*(c.tag('artistic')+c.tag('magic')+c.tag('wise')):0,76:c=>11*c.liveWith('strong','nimble'),
+77:c=>c.liveWith('monarch')&&c.tag('wise')?27:0,78:c=>c.live?13*c.tag('warrior'):0,79:c=>c.live?6*c.after:0};
+const PENALTY={
+35:c=>-5*[c.suit('gods'),c.live,c.suit('monsters')].reduce((s,n)=>s+Math.max(0,n-1),0),
+47:c=>c.hostile?0:-12,53:c=>c.self.dead?0:-20,54:c=>c.self.dead?0:-20,60:c=>c.self.dead?0:-5,66:c=>c.tag('wise')?0:-10};
+const SLAYS={58:['strong'],64:['clever','nimble'],65:['clever','strong'],67:['nimble'],68:['clever']};
+const OMEGA=[24,43,58,59,63,64,65,67,68];
+
+const counter=l=>{
+  const count=f=>{let k=0;for(const x of l)if(f(x))k++;return k},hero=x=>x.suit==='heroes';
+  return{count,tag:t=>count(x=>x.tags.includes(t)),suit:s=>count(x=>x.suit===s),
+  get after(){return count(x=>x.dead)},get live(){return count(x=>hero(x)&&!x.dead)},get dead(){return count(x=>hero(x)&&x.dead)},
+  get hostile(){return count(x=>x.suit==='monsters'&&x.tags.includes('hostile'))},
+  liveWith:(...t)=>count(x=>hero(x)&&!x.dead&&t.some(y=>x.tags.includes(y))),has:(...n)=>l.some(x=>n.includes(x.n))}};
+
+function points(cards){
+  // Rio Lete: Heróis no Além ficam sem bônus nem símbolos na pontuação.
+  const lethe=cards.some(x=>x.n===53&&!x.noPen);
+  const l=lethe?cards.map(x=>x.suit==='heroes'&&x.dead?{...x,tags:[],noBonus:true}:x):cards;
+  const all=counter(l);let total=0;
+  const rows=l.map(self=>{
+    const c=Object.create(all);c.self=self;c.o=counter(l.filter(x=>x!==self));
+    c.max=f=>l.reduce((m,x)=>x!==self&&f(x)?Math.max(m,x.base):m,0);
+    const b=self.noBonus||!BONUS[self.n]?0:BONUS[self.n](c),p=self.noPen||!PENALTY[self.n]?0:PENALTY[self.n](c);
+    total+=self.base+b+p-(self.dead?10:0);
+    return{card:self,b,p,sum:self.base+b+p}});
+  return{rows,total}}
+
+const nm=n=>BY.get(n).name,list=a=>a.map(nm).join(', ');
+// Passo 4: explora todas as ordens permitidas dos efeitos de fim de jogo e devolve os finais distintos.
+function endings(cards){
+  const tags=new Map(cards.map(x=>[x.n,x.tags]));
+  const active=cards.filter(x=>OMEGA.includes(x.n)&&!x.noPen&&(x.n===43||x.n===24||!x.dead)).map(x=>x.n);
+  const live0=cards.filter(x=>x.suit==='heroes'&&!x.dead).map(x=>x.n),gods=cards.filter(x=>x.suit==='gods'&&!x.dead).map(x=>x.n);
+  const helm=cards.some(x=>x.n===41&&!x.noBonus),seen=new Set,out=new Map;
+  const go=(todo,live,god,helm,log)=>{
+    const k=[todo,live,god,helm].join('|');if(seen.has(k))return;seen.add(k);
+    if(!todo.length){const e=live+'|'+god;if(!out.has(e))out.set(e,{gone:live0.filter(n=>!live.includes(n)).concat(god??[]),log});return}
+    for(const n of todo){
+      const rest=todo.filter(x=>x!==n),next=(l,g,h,...t)=>go(rest,l,g,h,[...log,...t]);
+      const kill=v=>{ // v vai para o Além; o Elmo pode salvar um
+        if(helm)for(const s of v){const d=v.filter(x=>x!==s);next(live.filter(x=>!d.includes(x)),god,false,`Elmo de Hades salva ${nm(s)} de ${nm(n)}.`,...d.length?[`${nm(n)} manda para o Além: ${list(d)}.`]:[])}
+        next(live.filter(x=>!v.includes(x)),god,helm,`${nm(n)} manda para o Além: ${list(v)}.`)};
+      if(n===43){if(!gods.length||god!==null)next(live,god,helm);else for(const g of gods)next(live,g,helm,`Romã manda para o Além: ${nm(g)}.`);continue}
+      if(n===24){const o=live.filter(x=>x!==24);if(!live.includes(24)||!o.length)next(live,god,helm);else for(const h of o)kill([h]);continue}
+      if(!live.length){next(live,god,helm);continue}
+      if(n===59){live.length>2?next(live,god,helm):kill(live);continue}
+      if(n===63){live.some(h=>new Set(tags.get(h)).size>2)?next(live,god,helm):kill(live);continue}
+      const weak=live.filter(h=>!SLAYS[n].some(t=>tags.get(h).includes(t)));
+      if(weak.length===live.length){kill(live);continue}
+      // Há quem vença o Monstro: antes dele, você pode deixar cair quantos quiser.
+      for(let m=0;m<1<<weak.length;m++){const d=weak.filter((_,i)=>m>>i&1);
+        next(live.filter(x=>!d.includes(x)),god,helm,...d.length?[`${nm(n)} derrota ${list(d)} antes de ser vencido.`]:[])}
+    }};
+  go(active,live0,null,helm,[]);return[...out.values()]}
+
+function best(hand,after){
+  const start=[...hand.map(n=>[n,false]),...after.map(n=>[n,true])].map(([n,dead])=>{const c=BY.get(n);return{n,suit:c.suit,base:c.base,tags:c.tags,dead,noBonus:'',noPen:''}});
+  const on=n=>start.some(x=>x.n===n),hero=x=>x.suit==='heroes',alive=x=>hero(x)&&!x.dead;
+  const pens=start.filter(x=>BY.get(x.n).penalty);
+  const moly=on(42)?[null,...pens.map(x=>x.n)]:[null],bridle=on(37)?[null,...pens.filter(x=>x.suit==='monsters').map(x=>x.n)]:[null];
+  let top=null;
+  for(const m of moly)for(const r of bridle){
+    if(m!==null&&m===r)continue;
+    const s1=start.map(x=>x.n===m?{...x,noPen:'Móli'}:x.n===r?{...x,noPen:'Rédea Encantada'}:x);
+    const l1=[...m!==null?[`Móli anula a penalidade de ${nm(m)}.`]:[],...r!==null?[`Rédea Encantada anula a penalidade de ${nm(r)}.`]:[]];
+    // Passo 2: penalidades que anulam (obrigatórias)
+    const runs=n=>s1.some(x=>x.n===n&&!x.noPen),wipe=(x,by)=>({...x,tags:[],noBonus:by});
+    let s2=s1;const l2=[...l1];
+    if(runs(21)&&s1.some(x=>alive(x)&&x.n!==21)&&!s1.some(x=>alive(x)&&x.tags.includes('clever'))){s2=s2.map(x=>alive(x)&&x.n!==21?wipe(x,'Circe'):x);l2.push('Circe anula símbolos e bônus dos outros Heróis vivos.')}
+    if(runs(48)&&s2.some(alive)){s2=s2.map(x=>alive(x)?{...wipe(x,'Campo de Lótus'),noPen:x.noPen||'Campo de Lótus'}:x);l2.push('Campo de Lótus anula símbolos, bônus e penalidades dos Heróis vivos.')}
+    const vict=runs(0)?s2.filter(hero).map(x=>x.n):[];
+    for(const d of vict.length?vict:[null]){
+      const s3=d===null?s2:s2.map(x=>x.n===d?wipe(x,'Dionísio'):x),l3=d===null?l2:[...l2,`Dionísio anula símbolos e bônus de ${nm(d)}.`];
+      // Passo 3: adicionar símbolos (opcional)
+      const givers=[[4,BY.get(4).tags.map(t=>[t])],[45,[['nimble']]],[61,Object.keys(TAG).map(t=>[t])],[66,[['artistic','nimble']]]].filter(g=>on(g[0]));
+      let sets=new Map([['',{s:s3,log:l3}]]);
+      for(const[g,opts]of givers){
+        const more=new Map(sets);
+        for(const{s,log}of sets.values())for(const h of s.filter(alive))for(const o of opts){
+          const add=o.filter(t=>!h.tags.includes(t));if(!add.length)continue;
+          const t=[...h.tags,...add].sort(),n=s.map(x=>x===h?{...x,tags:t}:x),k=n.filter(alive).map(x=>x.n+[...x.tags].sort().join()).join('|');
+          if(!more.has(k))more.set(k,{s:n,log:[...log,`${nm(g)} adiciona ${add.map(t=>TAG[t]).join(' e ')} a ${nm(h.n)}.`]})}
+        sets=more}
+      for(const{s,log}of sets.values())for(const e of endings(s)){
+        const f=e.gone.length?s.map(x=>e.gone.includes(x.n)?{...x,dead:true,sent:true}:x):s,p=points(f);
+        if(!top||p.total>top.total)top={...p,log:[...log,...e.log]}}
+    }}
+  top.after=top.rows.filter(r=>r.card.dead).length;top.baseSum=start.reduce((s,x)=>s+x.base,0);
+  return top}
+</script>
+<script>{
+const $=i=>document.getElementById(i),KEY='lendas-gregas-v1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let S={hand:[],after:[]},open=null,zone='hand',en=false,past=[],timer;
+const valid=s=>!!s&&[s.hand,s.after].every(a=>Array.isArray(a)&&a.every(n=>BY.has(n)));
+// Versões antigas guardavam vários jogadores: aproveita o que estava aberto.
+const load=s=>{if(s?.players)s=s.players[s.cur];if(valid(s))S={hand:s.hand,after:s.after}};
+const me=()=>S,cache=new Map,used=p=>p.hand.length+p.after.length;
+const score=p=>{const k=p.hand+'/'+p.after;if(!cache.has(k)){if(cache.size>200)cache.clear();cache.set(k,best(p.hand,p.after))}return cache.get(k)};
+const sgn=n=>n<0?'−'+-n:String(n),pad=n=>(n<0?'−':'')+String(Math.abs(n)).padStart(3,'0');
+const title=c=>(en?c.en:c.name)+(c.n?'':' (Promo)'),canDie=c=>c.after||c.suit==='heroes';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'-en',en?'1':'')}catch{}};
+const say=(t,undo)=>{$('toast').innerHTML=`<span>${esc(t)}</span>${undo?'<button class="btn sm" id="undo">Desfazer</button>':''}`;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,undo?5000:2600)};
+const act=(f,msg)=>{past.push(JSON.stringify(S));if(past.length>60)past.shift();f();save();draw();if(msg)say(msg,true);else $('toast').hidden=true};
+// Famílias, símbolos e cartas citadas ganham cor no texto, como no app original.
+const WORD=[['gods','Deus(?:es)?'],['heroes','Heróis?'],['items','Itens|Item'],['locations','Loca(?:l|is)'],['monsters','Monstros?'],['quests','Miss(?:ão|ões)'],
+['gods','Atena|Hera|Poseidon|Ares|Apolo|Ártemis'],['heroes','Héracles|Orfeu'],['items','Argo'],['locations','Rio Estige']];
+const L='(?<![\\p{L}])',R='(?![\\p{L}])',RE=new RegExp(L+'(?:'+WORD.map(w=>'('+w[1]+')').join('|')+'|((?:'+Object.values(TAG).join('|')+')s?))'+R,'gu');
+const paint=t=>t.replace(RE,(m,...g)=>{const i=g.slice(0,WORD.length).findIndex(Boolean);return i<0?`<b class="g">${m}</b>`:`<b class="s ${WORD[i][0]}">${m}</b>`});
+
+function left(){
+  const p=me(),order=Object.entries(SUIT).sort((a,b)=>a[1].localeCompare(b[1],'pt'));
+  $('left').innerHTML=order.map(([k,v])=>`<button class="fam ${k}" data-f="${k}" aria-expanded="${k===open}">${v}</button>`+(k!==open?'':`<ul class="${k}">${CARDS.filter(c=>c.suit===k).map(c=>{
+    const mine=p.hand.includes(c.n)||p.after.includes(c.n);
+    return`<li><button data-n="${c.n}" class="${mine?'in':''} ${mine||zone==='after'&&!canDie(c)?'off':''}"><span class="badge">${c.base}</span> ${title(c)}</button></li>`}).join('')}</ul>`)).join('')}
+
+function card(r){
+  const x=r.card,c=BY.get(x.n),extra=x.tags.filter(t=>!c.tags.includes(t)),lost=c.tags.filter(t=>!x.tags.includes(t)),kept=c.tags.filter(t=>x.tags.includes(t));
+  const tags=[kept.map(t=>TAG[t]).join(', '),lost.length?`<span class="cut">${lost.map(t=>TAG[t]).join(', ')}</span>`:'',extra.length?`<span class="plus">+ ${extra.map(t=>TAG[t]).join(', ')}</span>`:'',x.sent?'<b class="g">Foi para o Além no fim de jogo</b>':''].filter(Boolean).join(' ');
+  return`<button class="card ${c.suit}" data-del="${c.n}" title="Toque para remover"><span class="t"><span><span class="badge">${c.base}</span> ${title(c)}</span><span>${sgn(r.sum)}</span></span>`+
+  (tags?`<span><span>${tags}</span></span>`:'')+
+  (c.bonus?`<span><span class="${x.noBonus?'cut':''}">${paint(c.bonus)}</span>${r.b?`<span class="plus">+${r.b}</span>`:''}</span>`:'')+
+  (c.penalty?`<span><span class="${x.noPen?'cut':''}">${paint(c.penalty)}</span>${r.p?`<span class="minus">${sgn(r.p)}</span>`:''}</span>`:'')+'</button>'}
+
+function right(){
+  const p=me(),r=score(p),live=r.rows.filter(x=>!x.card.dead),dead=r.rows.filter(x=>x.card.dead);
+  $('count').textContent=p.hand.length+'/7';$('points').textContent=pad(r.total);
+  const det=$('right').querySelector('details')?.open;
+  $('right').innerHTML=(used(p)?'':`<div id="set"><label><input type="checkbox" id="en" ${en?'checked':''}>Nomes das cartas em inglês</label></div>`)+
+  live.map(card).join('')+
+  `<div class="row ${zone==='after'?'on':''}"><span>${zone==='after'?'Toque nas cartas que estão no seu Além':'Além'+(dead.length?` (−${dead.length*10})`:'')}</span><button class="btn sm" id="zone">${zone==='after'?'Voltar para a mão':'Pôr no Além'}</button></div>`+
+  dead.map(card).join('')+
+  (r.log.length?`<div class="row">Fim de jogo</div><ol class="steps">${r.log.map(t=>`<li>${t}</li>`).join('')}</ol>`:'')+
+  `<details ${det?'open':''}><summary>Como a conta é feita</summary><ul>
+  <li>Toque numa carta da lista para adicionar e numa carta da mão para remover.</li>
+  <li>Insira as cartas como estavam quando a partida acabou, antes de os Monstros atacarem. O app manda os Heróis para o Além quando for o caso.</li>
+  <li>Quando a regra deixa você escolher (Atena, Quíron, Móli, Elmo de Hades, ordem dos Monstros), o app usa a opção que dá mais pontos.</li>
+  <li>Uma carta só deixa de contar a si mesma quando o texto diz “outro”.</li>
+  <li>Cada carta no Além custa 10 pontos.</li></ul></details>`}
+const draw=()=>{left();right()};
+const drop=n=>{const p=me();p.hand=p.hand.filter(x=>x!==n);p.after=p.after.filter(x=>x!==n)};
+
+$('left').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.f){open=open===b.dataset.f?null:b.dataset.f;left();return}
+  const n=+b.dataset.n,c=BY.get(n),p=me();
+  if(p[zone].includes(n))return say(`${title(c)} já foi adicionada.`);
+  if(zone==='hand'&&p.hand.length>6)return say('A mão já tem 7 cartas.');
+  if(zone==='after'&&!canDie(c))return say(`${title(c)} não pode ser descartada no Além.`);
+  act(()=>{drop(n);p[zone].push(n)})};
+$('right').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del)act(()=>drop(+b.dataset.del),title(BY.get(+b.dataset.del))+' removida.');
+  else if(b.id==='zone'){zone=zone==='hand'?'after':'hand';draw()}};
+$('right').onchange=e=>{
+  if(e.target.id==='en'){en=e.target.checked;save();draw()}};
+$('clear').onclick=()=>{if(used(me())){zone='hand';act(()=>{me().hand=[];me().after=[]},'Cartas limpas.')}};
+$('toast').onclick=e=>{if(e.target.id==='undo'&&past.length){S=JSON.parse(past.pop());save();draw();$('toast').hidden=true}};
+try{const s=JSON.parse(localStorage.getItem(KEY));load(s);en=!!localStorage.getItem(KEY+'-en')}catch{}
+const start=d=>{if(d?.S){load(d.S);zone=d.zone==='after'?'after':'hand';open=SUIT[d.open]?d.open:null;if('en' in d)en=!!d.en}draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,zone,open,en}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
